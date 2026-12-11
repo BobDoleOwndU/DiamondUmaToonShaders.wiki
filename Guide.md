@@ -30,10 +30,13 @@ An edited version of fox3ddf_blin, which has support for the TripleMaskMap's blu
 ### DiffuseMap
 Standard diffuse texture. Drawn on lit areas of the character.
 
+![](https://i.imgur.com/XF6Ejty.png)
+
 ### TripleMaskMap
 Triple purpose mask, utilizing the red, green and blue channels.
 
 **General**:
+![](https://i.imgur.com/8XUwhKW.png)
 * **Red**: Shadow mask. Dark areas will always use the shadow (ToonMaskMap) texture.
 * **Green**: Specular mask. Specular highlights are applied to the bright areas.
 * **Blue**: Cutoff mask. Blue areas with values lesser than the cutoff value will be discarded.
@@ -41,6 +44,7 @@ Triple purpose mask, utilizing the red, green and blue channels.
 The face shader instead uses the green channel for the nose and cheek pretense.
 
 **Face**:
+![](https://i.imgur.com/q7Sd4jh.png)
 * **Red**: Shadow mask. Dark areas will always use the shadow (ToonMap) texture.
 * **Green**: Values >= 0.51 are the mask for the cheek pretense, while values <= 0.49 are the mask for the nose pretense.
 * Blue is unused in the face shader, as Umamusume normally uses it as the mask for applying the blue shadow to the face like in the famous King Halo reaction.
@@ -49,6 +53,9 @@ The face shader instead uses the green channel for the nose and cheek pretense.
 Another triple purpose mask.
 
 **General**:
+
+![](https://i.imgur.com/jQlsTGe.png)
+
 * **Red**: Unusued.
 * **Green**: EnvMap mask, used for simulated reflections.
 * **Blue**: Rim light mask.
@@ -56,23 +63,34 @@ Another triple purpose mask.
 The face shader does make use of the red channel.
 
 **Face**:
-Red: Specular mask.
-Green: EnvMap mask, used for simulated reflections.
-Blue: Rim light mask.
+
+![](https://i.imgur.com/bgCgPij.png)
+
+* **Red**: Specular mask.
+* **Green**: EnvMap mask, used for simulated reflections.
+* **Blue**: Rim light mask.
 
 ### EnvMap
 Grayscale texture used for simulated reflections masked with the OptionMaskMap's green channel.
 
+![](https://i.imgur.com/kweuMYj.png)
+
 ### ToonMap
 The dark diffuse shadow texture. Drawn on unlit areas of the character.
+
+![](https://i.imgur.com/9UbwwSu.png)
 
 ### EmissiveTex
 SRGB emissive texture for adding glowing bits to the character.
 
+![](https://i.imgur.com/mwQIzCI.png)
+
 ### MaskColorTex
 6-band color mask texture for dynamically adding colors to a model's diffuse and toon textures, specified using the PackedMask(Toon)Color parameters.
 
-How it works: Each color channel on the texture is split between high values, >= 0.51, and low values <= 0.49. The 1 colors are then applied to the low values, while the 2 colors are applied to the high values.
+![](https://i.imgur.com/cTjbG0M.png)
+
+**How it works**: Each color channel on the texture is split between high values, >= 0.51, and low values <= 0.49. The 1 colors are then applied to the low values, while the 2 colors are applied to the high values.
 
 * **R <= 0.49**: PackedMask(Toon)ColorR1
 * **R >= 0.51**: PackedMask(Toon)ColorR2
@@ -84,8 +102,12 @@ How it works: Each color channel on the texture is split between high values, >=
 ### High0/High1/High2
 Eye highlight textures. Pretty self-explanatory. Although the vanilla Umamusume textures render the highlights white, only the red channel is actually used. High2 is unused; so you can leave it empty.
 
+![](https://i.imgur.com/j65QoPO.png)
+
 ### ZekkenNumberTex
 The racing bib's number texture. Pretty self-explanatory. You probably won't be using this.
+
+![](https://i.imgur.com/ozsEpCK.png)
 
 ## Parameter Descriptions-
 ### PackedSpecularColor/PackedMaskColor/PackedMaskToonColor
@@ -104,7 +126,9 @@ For example #FF00FF gets packed to 1.9922178983688354. The shader then takes thi
 The cutoff value the TripleMaskMap's blue channel compares against when deciding if a pixel should be discarded or not.
 
 ### HeadBoneGroupIdx
-The index for the head bone within its bone group. You can generally find this in Blender by looking at the first mesh using the material instance, and checking its vertex groups. I.e. if the vertex group is SKL_003_NECK, SKL_004_HEAD, the head bone's index is 1 within the group.
+The index for the head bone within its bone group. You can generally find this in Blender by looking at the main face mesh using the material instance, and checking its vertex groups. I.e. if the vertex group is SKL_003_NECK, SKL_004_HEAD, the head bone's index is 1 within the group.
+
+![](https://i.imgur.com/LymDH15.png)
 
 ## Usage
 ### Setting Up the Model
@@ -148,7 +172,7 @@ Outside of that, the Fmdl Studio process is no different than usual. Set up the 
 Make sure you install the Diamond Uma .mgsv, and you've exported all of your textures to .ftex(s). With that done, you should be good to go!
 
 ## Special Thanks
--ClearEdge for mgsv fsop tool, which this would not have been possible to make without.
--Joey for help with how forward shaders and the mesh flags work.
--Tex and caplag for Infinite Heaven, which makes this much less painful to install.
--choom raider for Diamond Mod Manager which made testing changes much faster than it otherwise would've been.
+* ClearEdge for mgsv fsop tool, which this would not have been possible to make without.
+* Joey for help with how forward shaders and the mesh flags work.
+* Tex and caplag for Infinite Heaven, which makes this much less painful to install.
+* choom raider for Diamond Mod Manager which made testing changes much faster than it otherwise would've been.
