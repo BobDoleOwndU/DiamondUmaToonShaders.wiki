@@ -143,7 +143,7 @@ If you're using Blender, I've written a script which automatically creates these
 ## Fmdl Studio
 You'll want to place the FoxShadersCustom folder inside the Fmdl Studio/Shaders folder. These Unity shaders will allow you to set up your model for the real shaders in MGSV.
 
-To set up a given mesh, first use Fmdl Studio > Edit Material Presets. Using any preset, enter what you want the material's name to be in Rename Material, then apply the preset to the mesh. You can then drag the desired Diamond Uma shader file from FoxShadersCustom folder within Unity, onto the material on the right-side panel to apply it. If you want, you can then create a new material preset in the Material Preset Editor for the shader and press Save.
+To set up a given mesh, first use Fmdl Studio > Edit Material Presets. Using any preset, enter what you want the material's name to be in Rename Material, then apply the preset to the mesh. You can then drag the desired Diamond Uma shader file from the FoxShadersCustom folder within Unity, onto the material on the right-side panel to apply it. If you want, you can then create a new material preset in the Material Preset Editor for the shader and press Save.
 
 From there, you'll need to set up the parameters as described above, and apply the textures.
 
