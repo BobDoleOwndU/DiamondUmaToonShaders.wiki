@@ -44,10 +44,13 @@ Triple purpose mask, utilizing the red, green and blue channels.
 The face shader instead uses the green channel for the nose and cheek pretense.
 
 **Face**:
+
 ![](https://i.imgur.com/q7Sd4jh.png)
 * **Red**: Shadow mask. Dark areas will always use the shadow (ToonMap) texture.
 * **Green**: Values >= 0.51 are the mask for the cheek pretense, while values <= 0.49 are the mask for the nose pretense.
 * Blue is unused in the face shader, as Umamusume normally uses it as the mask for applying the blue shadow to the face like in the famous King Halo reaction.
+
+![](https://i.imgur.com/c7q8jCP.png)
 
 ### OptionMaskMap
 Another triple purpose mask.
@@ -156,6 +159,8 @@ If you're missing any of the following:
 
 ### Eyes
 If you're using the eye shader, it expects the eye texture to be formatted in a 2:1 dimension (i.e. 512 x 256), divided into 4 columns by 2 rows of eye textures. The upper part of the texture is used for the left eye, and the bottom for the right. If your model doesn't have a separated eye texture, you're probably better off just using diauma_toon, instead of diauma_toon_eye.
+
+![](https://i.imgur.com/eYr495a.png)
 
 The highlight textures are simple, just a black texture the same size as a single segment of the eye texture (128 x 128 using the 512 x 256 example above), colored white where the highlights will appear. If you don't have a highlight texture, use cm_flat_black.
 
