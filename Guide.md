@@ -121,6 +121,7 @@ These shaders need 12 separate colors just for the mask colors alone. Stored nor
 So what was my solution? Make use of an algorithm to pack these RGB values into a single float value, which we can accurately recover the original RGB values from! This means we can store our 12 colors in 12 floats instead of 36!
 
 I wrote a packer on my GitHub site which you can use to calculate these color values.
+
 [You can find it here!](https://bobdoleowndu.github.io/mgsv/packedcolors/)
 
 For example #FF00FF gets packed to 1.9922178983688354. The shader then takes this packed value and unpacks it back to the original #FF00FF value, which it then makes use of.
