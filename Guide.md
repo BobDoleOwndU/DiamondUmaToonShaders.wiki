@@ -6,7 +6,7 @@ A custom port of Umamusume's toon/anime shaders for MGSV. Supports: toon shading
 
 ## Shader Descriptions
 ### diauma_toon
-General purpose toon shader, usually used for a character's body. If you aren't sure which, shader to use, just use this one.
+General purpose toon shader, usually used for a character's body. If you aren't sure which shader to use, just use this one.
 
 ### diauma_toon_eye
 Used for a character's eyes. Has support for for two highlight textures. (A third highlight texture slot exists; but is unused. Umamusume only uses this third slot in special situations; but I added it for accuracy.)
